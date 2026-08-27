@@ -6,7 +6,6 @@ import {Observable} from 'rxjs';
 export class HttpXSRFInterceptor implements HttpInterceptor {
   private tokenExtractor = inject(HttpXsrfTokenExtractor);
 
-
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     if (!req.url.startsWith('http://localhost:8080')) {
       const headerName = 'X-XSRF-TOKEN';

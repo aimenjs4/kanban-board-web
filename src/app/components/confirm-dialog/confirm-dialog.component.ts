@@ -14,7 +14,6 @@ export class ConfirmDialogComponent {
   dialogRef = inject<MatDialogRef<ConfirmDialogComponent>>(MatDialogRef);
   data = inject<DialogData>(MAT_DIALOG_DATA);
 
-
   onConfirm(): void {
     this.dialogRef.close(true);
   }
