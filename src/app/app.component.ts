@@ -5,7 +5,6 @@ import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import { DateAdapter } from '@angular/material/core';
 import { MatIconButton, MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import { AppHeaderComponent } from './components/app-header/app-header.component';
 import { MatDrawerContainer, MatDrawer } from '@angular/material/sidenav';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { IsInRoleDirective } from './dir/is.in.role.dir';
@@ -15,7 +14,7 @@ import { AppRoles } from '../app.roles';
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.scss'],
-    imports: [MatIconButton, MatIcon, AppHeaderComponent, MatDrawerContainer, MatDrawer, MatButton, RouterLink, RouterOutlet, IsInRoleDirective, TranslateModule]
+    imports: [MatIconButton, MatIcon, MatDrawerContainer, MatDrawer, MatButton, RouterLink, RouterOutlet, IsInRoleDirective, TranslateModule]
 })
 export class AppComponent implements OnInit {
   private authService = inject(AppAuthService);

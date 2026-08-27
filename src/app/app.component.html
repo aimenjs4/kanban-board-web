@@ -3,7 +3,7 @@
     <button (click)="drawer.toggle()" color="primary" mat-icon-button type="button">
       <mat-icon>menu</mat-icon>
     </button>
-    <app-header></app-header>
+    <span style="font-weight: bold">{{ 'main.apptitle' | translate }}</span>
   </div>
 
   <mat-drawer-container class="kanban-container">
@@ -27,7 +27,7 @@
         </div>
         <div *appIsInRole="roles.Admin">
           <button [routerLink]="['users']" color="primary" mat-button>
-            <mat-icon>group</mat-icon>&nbsp;{{'nav.users' | translate }}</button>
+            <mat-icon>people</mat-icon>&nbsp;{{'nav.users' | translate }}</button>
         </div>
         @if (useralias() !== '') {
           <div style="margin-top: 50px">
