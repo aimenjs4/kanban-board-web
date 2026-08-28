@@ -1,14 +1,12 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
-import {HeaderService} from '../../service/header.service';
 import {MatSnackBar} from '@angular/material/snack-bar';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import {Board} from '../../dataaccess/board';
 import {User} from '../../dataaccess/user';
 import {BoardService} from '../../service/board.service';
 import {UserService} from '../../service/user.service';
-import {BaseComponent} from '../../components/base/base.component';
 import { MatToolbar, MatToolbarRow } from '@angular/material/toolbar';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -25,9 +23,9 @@ import { AutofocusDirective } from '../../dir/autofocus-dir';
     styleUrls: ['./board-detail.component.scss'],
     imports: [MatToolbar, MatToolbarRow, MatButton, MatIcon, FormsModule, ReactiveFormsModule, MatFormField, MatLabel, MatInput, AutofocusDirective, MatHint, MatError, MatSelect, MatOption, CdkTextareaAutosize, TranslateModule]
 })
-export class BoardDetailComponent extends BaseComponent implements OnInit {
+export class BoardDetailComponent implements OnInit {
+  private translate = inject(TranslateService);
   private router = inject(Router);
-  private headerService = inject(HeaderService);
   private route = inject(ActivatedRoute);
   private boardService = inject(BoardService);
   private userService = inject(UserService);
@@ -37,8 +35,6 @@ export class BoardDetailComponent extends BaseComponent implements OnInit {
   users = signal<User[]>([]);
   isNew = signal(true);
 
-  // Laengen entsprechen den Bean-Validation-Regeln der Entity Board:
-  // title @NotBlank @Size(max = 150), description @Size(max = 1000).
   public objForm = new FormGroup({
     title: new FormControl('', [Validators.required, Validators.maxLength(150)]),
     description: new FormControl('', [Validators.maxLength(1000)]),
@@ -52,7 +48,6 @@ export class BoardDetailComponent extends BaseComponent implements OnInit {
     if (idParam !== null) {
       const id = Number.parseInt(idParam);
       this.isNew.set(false);
-      this.headerService.setPage('nav.board_edit');
       this.boardService.getOne(id).subscribe(obj => {
         this.board = obj;
         this.objForm.patchValue({
@@ -60,11 +55,8 @@ export class BoardDetailComponent extends BaseComponent implements OnInit {
           description: obj.description,
           ownerId: obj.owner ? obj.owner.id : null
         });
-        // Der Besitzer wird vom Backend beim Update nicht veraendert.
         this.objForm.controls.ownerId.disable();
       });
-    } else {
-      this.headerService.setPage('nav.board_new');
     }
   }
 
@@ -80,21 +72,21 @@ export class BoardDetailComponent extends BaseComponent implements OnInit {
     if (this.board.id) {
       this.boardService.update(this.board).subscribe({
         next: () => {
-          this.snackBar.open(this.messageSaved, this.messageClose, {duration: 5000});
+          this.snackBar.open(this.translate.instant('messages.save_ok'), this.translate.instant('messages.close'), {duration: 5000});
           this.back();
         },
         error: () => {
-          this.snackBar.open(this.messageError, this.messageClose, {duration: 5000, politeness: 'assertive'});
+          this.snackBar.open(this.translate.instant('messages.save_error'), this.translate.instant('messages.close'), {duration: 5000, politeness: 'assertive'});
         }
       });
     } else {
       this.boardService.save(this.board, formData.ownerId as number).subscribe({
         next: () => {
-          this.snackBar.open(this.messageNewSaved, this.messageClose, {duration: 5000});
+          this.snackBar.open(this.translate.instant('messages.save_new_ok'), this.translate.instant('messages.close'), {duration: 5000});
           this.back();
         },
         error: () => {
-          this.snackBar.open(this.messageNewError, this.messageClose, {duration: 5000, politeness: 'assertive'});
+          this.snackBar.open(this.translate.instant('messages.save_new_error'), this.translate.instant('messages.close'), {duration: 5000, politeness: 'assertive'});
         }
       });
     }

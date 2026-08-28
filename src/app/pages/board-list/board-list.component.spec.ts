@@ -42,8 +42,6 @@ describe('BoardListComponent', () => {
     },
   ];
 
-  // Der Bestaetigungsdialog wird ersetzt, damit die Loeschlogik ohne
-  // Benutzerinteraktion getestet werden kann.
   const dialogStub = {
     open: () => ({afterClosed: () => of(true)}),
   };
@@ -52,8 +50,6 @@ describe('BoardListComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         MatDialogModule,
-        // Ohne resourceServer-Konfiguration: der OAuth-Interceptor wuerde jede
-        // Anfrage zurueckhalten, solange kein gueltiger Access-Token vorliegt.
         OAuthModule.forRoot(),
         MatSnackBarModule,
         BoardListComponent,
@@ -127,7 +123,6 @@ describe('BoardListComponent', () => {
     expect(deleteRequest.request.method).toBe('DELETE');
     deleteRequest.flush(null, {status: 204, statusText: 'No Content'});
 
-    // Nach erfolgreichem Loeschen wird die Liste neu geladen.
     const reload = httpMock.expectOne(url);
     expect(reload.request.method).toBe('GET');
     reload.flush([fakeBoards[1]]);

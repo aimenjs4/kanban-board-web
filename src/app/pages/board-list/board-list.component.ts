@@ -1,15 +1,13 @@
 import { AfterViewInit, Component, OnInit, ViewChild, inject } from '@angular/core';
-import {HeaderService} from '../../service/header.service';
 import { MatTableDataSource, MatTable, MatColumnDef, MatHeaderCellDef, MatHeaderCell, MatCellDef, MatCell, MatHeaderRowDef, MatHeaderRow, MatRowDef, MatRow } from '@angular/material/table';
 import {MatPaginator} from '@angular/material/paginator';
 import {MatDialog} from '@angular/material/dialog';
 import {Router} from '@angular/router';
 import {MatSnackBar} from '@angular/material/snack-bar';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import {ConfirmDialogComponent} from '../../components/confirm-dialog/confirm-dialog.component';
 import {Board} from '../../dataaccess/board';
 import {BoardService} from '../../service/board.service';
-import {BaseComponent} from '../../components/base/base.component';
 import { IsInRoleDirective } from '../../dir/is.in.role.dir';
 import { MatToolbar } from '@angular/material/toolbar';
 import { MatButton } from '@angular/material/button';
@@ -22,10 +20,10 @@ import { AppRoles } from '../../../app.roles';
     styleUrls: ['./board-list.component.scss'],
     imports: [IsInRoleDirective, MatToolbar, MatButton, MatIcon, MatTable, MatColumnDef, MatHeaderCellDef, MatHeaderCell, MatCellDef, MatCell, MatHeaderRowDef, MatHeaderRow, MatRowDef, MatRow, MatPaginator, TranslateModule]
 })
-export class BoardListComponent extends BaseComponent implements OnInit, AfterViewInit {
+export class BoardListComponent implements OnInit, AfterViewInit {
+  private translate = inject(TranslateService);
   private boardService = inject(BoardService);
   private dialog = inject(MatDialog);
-  private headerService = inject(HeaderService);
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
 
@@ -34,11 +32,6 @@ export class BoardListComponent extends BaseComponent implements OnInit, AfterVi
 
   columns = ['title', 'description', 'owner', 'actions'];
   roles = AppRoles;
-
-  public constructor() {
-    super();
-    this.headerService.setPage('nav.boards');
-  }
 
   ngOnInit() {
     this.reloadData();
@@ -76,16 +69,15 @@ export class BoardListComponent extends BaseComponent implements OnInit, AfterVi
     dialogRef.afterClosed().subscribe(dialogResult => {
       if (dialogResult === true) {
         this.boardService.delete(e.id).subscribe({
-          // Das Backend antwortet auf DELETE mit 204 No Content.
           next: response => {
             if (response.status === 204) {
-              this.snackBar.open(this.deletedMessage, this.closeMessage, {duration: 5000});
+              this.snackBar.open(this.translate.instant('messages.deleted_ok'), this.translate.instant('messages.close'), {duration: 5000});
               this.reloadData();
             } else {
-              this.snackBar.open(this.deleteErrorMessage, this.closeMessage, {duration: 5000});
+              this.snackBar.open(this.translate.instant('messages.delete_error'), this.translate.instant('messages.close'), {duration: 5000});
             }
           },
-          error: () => this.snackBar.open(this.deleteErrorMessage, this.closeMessage, {duration: 5000})
+          error: () => this.snackBar.open(this.translate.instant('messages.delete_error'), this.translate.instant('messages.close'), {duration: 5000})
         });
       }
     });
