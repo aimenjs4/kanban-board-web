@@ -3,16 +3,14 @@ import { FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } 
 import {ActivatedRoute, Router} from '@angular/router';
 import {forkJoin, of} from 'rxjs';
 import {catchError} from 'rxjs/operators';
-import {HeaderService} from '../../service/header.service';
 import {MatSnackBar} from '@angular/material/snack-bar';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import {Task} from '../../dataaccess/task';
 import {User} from '../../dataaccess/user';
 import {BoardColumn} from '../../dataaccess/boardColumn';
 import {TaskService} from '../../service/task.service';
 import {UserService} from '../../service/user.service';
 import {BoardColumnService} from '../../service/board-column.service';
-import {BaseComponent} from '../../components/base/base.component';
 import { IsInRoleDirective } from '../../dir/is.in.role.dir';
 import { MatToolbar, MatToolbarRow } from '@angular/material/toolbar';
 import { MatButton } from '@angular/material/button';
@@ -31,9 +29,9 @@ import { AppRoles } from '../../../app.roles';
     styleUrls: ['./task-detail.component.scss'],
     imports: [MatToolbar, MatToolbarRow, MatButton, MatIcon, FormsModule, ReactiveFormsModule, MatFormField, MatLabel, MatInput, AutofocusDirective, MatHint, MatError, MatSelect, MatOption, CdkTextareaAutosize, IsInRoleDirective, TranslateModule]
 })
-export class TaskDetailComponent extends BaseComponent implements OnInit {
+export class TaskDetailComponent implements OnInit {
+  private translate = inject(TranslateService);
   private router = inject(Router);
-  private headerService = inject(HeaderService);
   private route = inject(ActivatedRoute);
   private taskService = inject(TaskService);
   private userService = inject(UserService);
@@ -46,8 +44,6 @@ export class TaskDetailComponent extends BaseComponent implements OnInit {
   isNew = signal(true);
   roles = AppRoles;
 
-  // Entity Task: title @NotBlank @Size(max = 200), description @Size(max = 2000),
-  // position @NotNull.
   public objForm = new FormGroup({
     title: new FormControl('', [Validators.required, Validators.maxLength(200)]),
     description: new FormControl('', [Validators.maxLength(2000)]),
@@ -57,9 +53,6 @@ export class TaskDetailComponent extends BaseComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    // Spalten fuer die Auswahl und Benutzer fuer die Zuweisung parallel laden.
-    // GET /api/users ist nur fuer ADMIN erlaubt, fuer USER faengt catchError
-    // den 403 ab und die Zuweisung bleibt leer (das Feld ist dort ausgeblendet).
     const sources = [
       this.columnService.getList(),
       this.userService.getList().pipe(catchError(() => of([] as User[])))
@@ -79,7 +72,6 @@ export class TaskDetailComponent extends BaseComponent implements OnInit {
     if (idParam !== null) {
       const id = Number.parseInt(idParam);
       this.isNew.set(false);
-      this.headerService.setPage('nav.task_edit');
       this.taskService.getOne(id).subscribe(obj => {
         this.task = obj;
         this.objForm.patchValue({
@@ -88,13 +80,9 @@ export class TaskDetailComponent extends BaseComponent implements OnInit {
           position: obj.position,
           assigneeId: obj.assignee ? obj.assignee.id : null
         });
-        // Spalte und Zuweisung werden vom Backend beim Update nicht veraendert,
-        // deshalb sind die beiden Felder im Bearbeiten-Modus gesperrt.
         this.objForm.controls.columnId.disable();
         this.objForm.controls.assigneeId.disable();
       });
-    } else {
-      this.headerService.setPage('nav.task_new');
     }
   }
 
@@ -111,21 +99,21 @@ export class TaskDetailComponent extends BaseComponent implements OnInit {
     if (this.task.id) {
       this.taskService.update(this.task).subscribe({
         next: () => {
-          this.snackBar.open(this.messageSaved, this.messageClose, {duration: 5000});
+          this.snackBar.open(this.translate.instant('messages.save_ok'), this.translate.instant('messages.close'), {duration: 5000});
           this.back();
         },
         error: () => {
-          this.snackBar.open(this.messageError, this.messageClose, {duration: 5000, politeness: 'assertive'});
+          this.snackBar.open(this.translate.instant('messages.save_error'), this.translate.instant('messages.close'), {duration: 5000, politeness: 'assertive'});
         }
       });
     } else {
       this.taskService.save(this.task, formData.columnId as number, formData.assigneeId ?? undefined).subscribe({
         next: () => {
-          this.snackBar.open(this.messageNewSaved, this.messageClose, {duration: 5000});
+          this.snackBar.open(this.translate.instant('messages.save_new_ok'), this.translate.instant('messages.close'), {duration: 5000});
           this.back();
         },
         error: () => {
-          this.snackBar.open(this.messageNewError, this.messageClose, {duration: 5000, politeness: 'assertive'});
+          this.snackBar.open(this.translate.instant('messages.save_new_error'), this.translate.instant('messages.close'), {duration: 5000, politeness: 'assertive'});
         }
       });
     }

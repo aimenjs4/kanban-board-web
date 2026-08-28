@@ -49,8 +49,6 @@
           <mat-error>{{ 'validation.required' | translate }}</mat-error>
         }
       </mat-form-field>
-      <!-- Zuweisung nur fuer ADMIN: GET /api/users ist im Backend auf die
-           Rolle ADMIN beschraenkt, fuer USER gaebe es hier nichts zu waehlen. -->
       <mat-form-field *appIsInRole="roles.Admin">
         <mat-label>{{ 'task.assignee' | translate }}</mat-label>
         <mat-select formControlName="assigneeId">
