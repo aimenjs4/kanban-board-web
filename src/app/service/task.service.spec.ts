@@ -104,7 +104,6 @@ describe('TaskService', () => {
     expect(req.request.method).toBe('POST');
     expect(req.request.params.get('columnId')).toBe('7');
     expect(req.request.params.get('assigneeId')).toBe('1');
-    // Eine mitgesendete id wuerde im Backend einen bestehenden Task ueberschreiben.
     expect(req.request.body.id).toBeUndefined();
     req.flush({...fakeTasks[0], title: 'Neue Aufgabe'});
   });

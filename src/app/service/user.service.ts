@@ -12,7 +12,6 @@ export class UserService {
 
   public static readonly backendUrl = 'users';
 
-  /** Nur fuer die Rolle ADMIN erlaubt, fuer USER antwortet das Backend mit 403. */
   public getList(): Observable<User[]> {
     return this.http.get<User[]>(environment.backendBaseUrl + UserService.backendUrl);
   }

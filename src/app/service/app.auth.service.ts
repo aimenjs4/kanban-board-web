@@ -47,17 +47,6 @@ export class AppAuthService {
     });
   }
 
-  /**
-   * Liest die Rollen aus dem Realm-Claim des Access-Tokens.
-   *
-   * Das Backend autorisiert in SecurityConfig ueber `realm_access.roles`
-   * (`ROLE_` + Rollenname in Grossbuchstaben). Frontend und Backend muessen
-   * denselben Claim auswerten, sonst weichen Menuefuehrung und tatsaechliche
-   * Berechtigung voneinander ab.
-   *
-   * Die Methode emittiert bewusst synchron: appCanActivate liest das Ergebnis
-   * unmittelbar nach dem subscribe.
-   */
   public getRoles(): Observable<Array<string>> {
     if (this._decodedAccessToken) {
       return new Observable<Array<string>>(observer => {

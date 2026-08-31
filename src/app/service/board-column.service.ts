@@ -12,10 +12,6 @@ export class BoardColumnService {
 
   public static readonly backendUrl = 'columns';
 
-  /**
-   * Ohne `boardId` liefert das Backend alle Spalten in Datenbankreihenfolge,
-   * mit `boardId` die Spalten eines Boards nach `position` sortiert.
-   */
   public getList(boardId?: number): Observable<BoardColumn[]> {
     const params = boardId === undefined ? new HttpParams() : new HttpParams().set('boardId', boardId);
     return this.http.get<BoardColumn[]>(environment.backendBaseUrl + BoardColumnService.backendUrl, {params});

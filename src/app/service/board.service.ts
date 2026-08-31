@@ -24,11 +24,6 @@ export class BoardService {
     return this.http.put<Board>(environment.backendBaseUrl + BoardService.backendUrl + `/${board.id}`, board);
   }
 
-  /**
-   * Der Besitzer wird vom Backend ueber den Query-Parameter `ownerId` gesetzt.
-   * Die `id` darf im Body nicht mitgeschickt werden: eine vorhandene id macht
-   * aus dem POST ein Update und ueberschreibt den bestehenden Datensatz.
-   */
   public save(board: Board, ownerId: number): Observable<Board> {
     const params = new HttpParams().set('ownerId', ownerId);
     const payload: Partial<Board> = {...board};

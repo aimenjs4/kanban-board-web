@@ -12,10 +12,6 @@ export class TaskService {
 
   public static readonly backendUrl = 'tasks';
 
-  /**
-   * Ohne `columnId` liefert das Backend alle Aufgaben in Datenbankreihenfolge,
-   * mit `columnId` die Aufgaben einer Spalte nach `position` sortiert.
-   */
   public getList(columnId?: number): Observable<Task[]> {
     const params = columnId === undefined ? new HttpParams() : new HttpParams().set('columnId', columnId);
     return this.http.get<Task[]>(environment.backendBaseUrl + TaskService.backendUrl, {params});
@@ -25,10 +21,6 @@ export class TaskService {
     return this.http.get<Task>(environment.backendBaseUrl + TaskService.backendUrl + `/${id}`);
   }
 
-  /**
-   * Das Backend uebernimmt beim Update nur Titel, Beschreibung und Position.
-   * Spalte und zugewiesene Person bleiben unveraendert.
-   */
   public update(task: Task): Observable<Task> {
     return this.http.put<Task>(environment.backendBaseUrl + TaskService.backendUrl + `/${task.id}`, task);
   }

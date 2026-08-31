@@ -13,7 +13,7 @@
     "message_delete": "Soll dieser Eintrag wirklich gelöscht werden?",
     "message_delete_board": "Soll dieses Board wirklich gelöscht werden? Alle Spalten und Aufgaben des Boards werden mitgelöscht.",
     "message_delete_column": "Soll diese Spalte wirklich gelöscht werden? Alle Aufgaben der Spalte werden mitgelöscht.",
-    "message_delete_user": "Soll dieser Benutzer wirklich gelöscht werden? Alle Boards des Benutzers werden mitgelöscht."
+    "message_delete_user": "Wollen Sie diesen Benutzer wirklich loeschen?"
   },
   "messages": {
     "save_ok": "Objekt gespeichert!",
@@ -57,11 +57,6 @@
     "filter_column": "Spalte",
     "filter_all": "Alle Spalten"
   },
-  "user": {
-    "username": "Benutzername",
-    "email": "E-Mail",
-    "button_new": "Neuen Benutzer erfassen"
-  },
   "nav": {
     "dashboard": "Dashboard",
     "boards": "Boards",
@@ -73,12 +68,12 @@
     "tasks": "Aufgaben",
     "task_edit": "Aufgabe bearbeiten",
     "task_new": "Neue Aufgabe erfassen",
-    "users": "Benutzer",
-    "user_edit": "Benutzer bearbeiten",
-    "user_new": "Neuen Benutzer erfassen",
     "noaccess": "Kein Zugriff",
     "login": "Anmelden",
-    "logout": "Abmelden"
+    "logout": "Abmelden",
+    "users": "Benutzer",
+    "user_edit": "Benutzer bearbeiten",
+    "user_new": "Neuer Benutzer"
   },
   "dashboard": {
     "welcome": "Willkommen {{username}} ({{useralias}})!",
@@ -90,5 +85,10 @@
     "Previous page": "Vorherige Seite",
     "First page": "Erste Seite",
     "Last page": "Letzte Seite"
+  },
+  "user": {
+    "username": "Benutzername",
+    "email": "E-Mail",
+    "button_new": "Neuer Benutzer"
   }
 }
