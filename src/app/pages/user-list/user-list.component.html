@@ -1,6 +1,6 @@
 <div>
   <div>
-    <mat-toolbar color="primary">
+    <mat-toolbar *appIsInRole="roles.Admin" color="primary">
       <span>
         <button (click)="add()" color="primary" mat-button style="color: white">
           <mat-icon>add</mat-icon>
@@ -21,10 +21,10 @@
     <ng-container matColumnDef="actions">
       <th *matHeaderCellDef mat-header-cell></th>
       <td *matCellDef="let element" mat-cell style="text-align: end">
-        <button (click)="edit(element)" color="primary" mat-button>
+        <button (click)="edit(element)" *appIsInRole="roles.Admin" color="primary" mat-button>
           <mat-icon>edit</mat-icon>
         </button>
-        <button (click)="delete(element)" color="warn" mat-button>
+        <button (click)="delete(element)" *appIsInRole="roles.Admin" color="warn" mat-button>
           <mat-icon>delete</mat-icon>
         </button>
       </td>
@@ -32,5 +32,7 @@
     <tr *matHeaderRowDef="columns" mat-header-row></tr>
     <tr *matRowDef="let row; columns: columns;" mat-row></tr>
   </table>
-  <mat-paginator [pageSizeOptions]="[5, 10]" [pageSize]="10" showFirstLastButtons></mat-paginator>
+  <mat-paginator [pageSizeOptions]="[5, 10]" [pageSize]="10"
+                 showFirstLastButtons>
+  </mat-paginator>
 </div>

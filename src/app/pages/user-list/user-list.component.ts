@@ -1,29 +1,29 @@
 import { AfterViewInit, Component, OnInit, ViewChild, inject } from '@angular/core';
-import {HeaderService} from '../../service/header.service';
 import { MatTableDataSource, MatTable, MatColumnDef, MatHeaderCellDef, MatHeaderCell, MatCellDef, MatCell, MatHeaderRowDef, MatHeaderRow, MatRowDef, MatRow } from '@angular/material/table';
 import {MatPaginator} from '@angular/material/paginator';
 import {MatDialog} from '@angular/material/dialog';
 import {Router} from '@angular/router';
 import {MatSnackBar} from '@angular/material/snack-bar';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import {ConfirmDialogComponent} from '../../components/confirm-dialog/confirm-dialog.component';
 import {User} from '../../dataaccess/user';
 import {UserService} from '../../service/user.service';
-import {BaseComponent} from '../../components/base/base.component';
+import { IsInRoleDirective } from '../../dir/is.in.role.dir';
 import { MatToolbar } from '@angular/material/toolbar';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+import { AppRoles } from '../../../app.roles';
 
 @Component({
     selector: 'app-user-list',
     templateUrl: './user-list.component.html',
     styleUrls: ['./user-list.component.scss'],
-    imports: [MatToolbar, MatButton, MatIcon, MatTable, MatColumnDef, MatHeaderCellDef, MatHeaderCell, MatCellDef, MatCell, MatHeaderRowDef, MatHeaderRow, MatRowDef, MatRow, MatPaginator, TranslateModule]
+    imports: [IsInRoleDirective, MatToolbar, MatButton, MatIcon, MatTable, MatColumnDef, MatHeaderCellDef, MatHeaderCell, MatCellDef, MatCell, MatHeaderRowDef, MatHeaderRow, MatRowDef, MatRow, MatPaginator, TranslateModule]
 })
-export class UserListComponent extends BaseComponent implements OnInit, AfterViewInit {
+export class UserListComponent implements OnInit, AfterViewInit {
+  private translate = inject(TranslateService);
   private userService = inject(UserService);
   private dialog = inject(MatDialog);
-  private headerService = inject(HeaderService);
   private router = inject(Router);
   private snackBar = inject(MatSnackBar);
 
@@ -31,11 +31,7 @@ export class UserListComponent extends BaseComponent implements OnInit, AfterVie
   @ViewChild(MatPaginator) paginator?: MatPaginator;
 
   columns = ['username', 'email', 'actions'];
-
-  public constructor() {
-    super();
-    this.headerService.setPage('nav.users');
-  }
+  roles = AppRoles;
 
   ngOnInit() {
     this.reloadData();
@@ -75,13 +71,13 @@ export class UserListComponent extends BaseComponent implements OnInit, AfterVie
         this.userService.delete(e.id).subscribe({
           next: response => {
             if (response.status === 204) {
-              this.snackBar.open(this.deletedMessage, this.closeMessage, {duration: 5000});
+              this.snackBar.open(this.translate.instant('messages.deleted_ok'), this.translate.instant('messages.close'), {duration: 5000});
               this.reloadData();
             } else {
-              this.snackBar.open(this.deleteErrorMessage, this.closeMessage, {duration: 5000});
+              this.snackBar.open(this.translate.instant('messages.delete_error'), this.translate.instant('messages.close'), {duration: 5000});
             }
           },
-          error: () => this.snackBar.open(this.deleteErrorMessage, this.closeMessage, {duration: 5000})
+          error: () => this.snackBar.open(this.translate.instant('messages.delete_error'), this.translate.instant('messages.close'), {duration: 5000})
         });
       }
     });

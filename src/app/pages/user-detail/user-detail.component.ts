@@ -1,12 +1,10 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
-import {HeaderService} from '../../service/header.service';
 import {MatSnackBar} from '@angular/material/snack-bar';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import {User} from '../../dataaccess/user';
 import {UserService} from '../../service/user.service';
-import {BaseComponent} from '../../components/base/base.component';
 import { MatToolbar, MatToolbarRow } from '@angular/material/toolbar';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -20,17 +18,16 @@ import { AutofocusDirective } from '../../dir/autofocus-dir';
     styleUrls: ['./user-detail.component.scss'],
     imports: [MatToolbar, MatToolbarRow, MatButton, MatIcon, FormsModule, ReactiveFormsModule, MatFormField, MatLabel, MatInput, AutofocusDirective, MatHint, MatError, TranslateModule]
 })
-export class UserDetailComponent extends BaseComponent implements OnInit {
+export class UserDetailComponent implements OnInit {
+  private translate = inject(TranslateService);
   private router = inject(Router);
-  private headerService = inject(HeaderService);
   private route = inject(ActivatedRoute);
   private userService = inject(UserService);
   private snackBar = inject(MatSnackBar);
 
   user = new User();
+  isNew = signal(true);
 
-  // Entity User: username @NotBlank @Size(max = 100),
-  // email @NotBlank @Email @Size(max = 255).
   public objForm = new FormGroup({
     username: new FormControl('', [Validators.required, Validators.maxLength(100)]),
     email: new FormControl('', [Validators.required, Validators.email, Validators.maxLength(255)]),
@@ -40,13 +37,14 @@ export class UserDetailComponent extends BaseComponent implements OnInit {
     const idParam = this.route.snapshot.paramMap.get('id');
     if (idParam !== null) {
       const id = Number.parseInt(idParam);
-      this.headerService.setPage('nav.user_edit');
+      this.isNew.set(false);
       this.userService.getOne(id).subscribe(obj => {
         this.user = obj;
-        this.objForm.patchValue(obj);
+        this.objForm.patchValue({
+          username: obj.username,
+          email: obj.email
+        });
       });
-    } else {
-      this.headerService.setPage('nav.user_new');
     }
   }
 
@@ -62,21 +60,21 @@ export class UserDetailComponent extends BaseComponent implements OnInit {
     if (this.user.id) {
       this.userService.update(this.user).subscribe({
         next: () => {
-          this.snackBar.open(this.messageSaved, this.messageClose, {duration: 5000});
+          this.snackBar.open(this.translate.instant('messages.save_ok'), this.translate.instant('messages.close'), {duration: 5000});
           this.back();
         },
         error: () => {
-          this.snackBar.open(this.messageError, this.messageClose, {duration: 5000, politeness: 'assertive'});
+          this.snackBar.open(this.translate.instant('messages.save_error'), this.translate.instant('messages.close'), {duration: 5000, politeness: 'assertive'});
         }
       });
     } else {
       this.userService.save(this.user).subscribe({
         next: () => {
-          this.snackBar.open(this.messageNewSaved, this.messageClose, {duration: 5000});
+          this.snackBar.open(this.translate.instant('messages.save_new_ok'), this.translate.instant('messages.close'), {duration: 5000});
           this.back();
         },
         error: () => {
-          this.snackBar.open(this.messageNewError, this.messageClose, {duration: 5000, politeness: 'assertive'});
+          this.snackBar.open(this.translate.instant('messages.save_new_error'), this.translate.instant('messages.close'), {duration: 5000, politeness: 'assertive'});
         }
       });
     }
