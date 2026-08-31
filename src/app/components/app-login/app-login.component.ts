@@ -13,7 +13,6 @@ import { TranslateModule } from '@ngx-translate/core';
 export class AppLoginComponent {
   private authService = inject(AppAuthService);
 
-
   public login() {
     this.authService.login();
   }
