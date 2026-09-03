@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="de_CH">
+<head>
+  <meta charset="utf-8">
+  <title>Silent Refresh</title>
+</head>
+<body>
+<script>
+  // Wird von angular-oauth2-oidc in einem versteckten iframe geladen und gibt
+  // das Ergebnis der Token-Erneuerung an die Hauptseite zurueck.
+  parent.postMessage(location.hash, location.origin);
+</script>
+</body>
+</html>
