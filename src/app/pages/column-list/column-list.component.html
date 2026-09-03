@@ -1,0 +1,47 @@
+<div>
+  <div>
+    <mat-toolbar *appIsInRole="roles.Admin" color="primary">
+      <span>
+        <button (click)="add()" [disabled]="selectedBoardId() === null" color="primary" mat-button style="color: white">
+          <mat-icon>add</mat-icon>
+          {{'column.button_new' | translate}}
+        </button>
+      </span>
+    </mat-toolbar>
+  </div>
+
+  <mat-form-field class="board-filter">
+    <mat-label>{{ 'column.filter_board' | translate }}</mat-label>
+    <mat-select #boardSelect (valueChange)="filterByBoard(boardSelect.value)" [value]="selectedBoardId()">
+      <mat-option [value]="null">{{ 'column.filter_all' | translate }}</mat-option>
+      @for (board of boards(); track board.id) {
+        <mat-option [value]="board.id">{{board.title}}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <table [dataSource]="columnDataSource" class="mat-elevation-z8 columns-table" mat-table>
+    <ng-container matColumnDef="position">
+      <th *matHeaderCellDef mat-header-cell>{{'column.position' | translate}}</th>
+      <td *matCellDef="let element" mat-cell> {{element.position}} </td>
+    </ng-container>
+    <ng-container matColumnDef="title">
+      <th *matHeaderCellDef mat-header-cell>{{'column.title' | translate}}</th>
+      <td *matCellDef="let element" mat-cell> {{element.title}} </td>
+    </ng-container>
+    <ng-container matColumnDef="actions">
+      <th *matHeaderCellDef mat-header-cell></th>
+      <td *matCellDef="let element" mat-cell style="text-align: end">
+        <button (click)="edit(element)" *appIsInRole="roles.Admin" color="primary" mat-button>
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button (click)="delete(element)" *appIsInRole="roles.Admin" color="warn" mat-button>
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+    <tr *matHeaderRowDef="columns" mat-header-row></tr>
+    <tr *matRowDef="let row; columns: columns;" mat-row></tr>
+  </table>
+  <mat-paginator [pageSizeOptions]="[5, 10]" [pageSize]="10" showFirstLastButtons></mat-paginator>
+</div>

@@ -1,0 +1,38 @@
+<div>
+  <div>
+    <mat-toolbar color="primary">
+      <mat-toolbar-row>
+        <span class="toolbar-spacer"></span>
+        <button (click)="back()" color="primary" mat-button style="color: white">
+          <mat-icon>arrow_back_ios</mat-icon>
+          {{ 'main.button_back' | translate }}
+        </button>
+      </mat-toolbar-row>
+    </mat-toolbar>
+  </div>
+  <div class="app-form">
+    <form (ngSubmit)="save()" [formGroup]="objForm">
+      <mat-form-field>
+        <mat-label>{{ 'user.username' | translate }}</mat-label>
+        <input #inputUsername appAutofocus formControlName="username" matInput maxlength="100" required>
+        <mat-hint align="end">{{inputUsername.value.length || 0}}/100</mat-hint>
+        @if (objForm.controls.username.hasError('required')) {
+          <mat-error>{{ 'validation.required' | translate }}</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ 'user.email' | translate }}</mat-label>
+        <input #inputEmail formControlName="email" matInput maxlength="255" required type="email">
+        <mat-hint align="end">{{inputEmail.value.length || 0}}/255</mat-hint>
+        @if (objForm.controls.email.hasError('required')) {
+          <mat-error>{{ 'validation.required' | translate }}</mat-error>
+        } @else if (objForm.controls.email.hasError('email')) {
+          <mat-error>{{ 'validation.email' | translate }}</mat-error>
+        }
+      </mat-form-field>
+      <button [disabled]="!objForm.valid" color="primary" mat-raised-button style="width: 200px">
+        {{ 'main.button_save' | translate }}
+      </button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+@if (useralias() !== '') {
+  <div>
+    <div style="font-weight: bold">
+      {{ 'dashboard.welcome' | translate:{username: username(), useralias: useralias()} }}
+    </div>
+    <p>{{ 'dashboard.intro' | translate }}</p>
+  </div>
+} @else {
+  <div>
+    <app-login></app-login>
+  </div>
+}

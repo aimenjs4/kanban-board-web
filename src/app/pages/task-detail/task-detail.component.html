@@ -1,0 +1,71 @@
+<div>
+  <div>
+    <mat-toolbar color="primary">
+      <mat-toolbar-row>
+        <span class="toolbar-spacer"></span>
+        <button (click)="back()" color="primary" mat-button style="color: white">
+          <mat-icon>arrow_back_ios</mat-icon>
+          {{ 'main.button_back' | translate }}
+        </button>
+      </mat-toolbar-row>
+    </mat-toolbar>
+  </div>
+  <div class="app-form">
+    <form (ngSubmit)="save()" [formGroup]="objForm">
+      <mat-form-field>
+        <mat-label>{{ 'task.title' | translate }}</mat-label>
+        <input #inputTitle appAutofocus formControlName="title" matInput maxlength="200" required>
+        <mat-hint align="end">{{inputTitle.value.length || 0}}/200</mat-hint>
+        @if (objForm.controls.title.hasError('required')) {
+          <mat-error>{{ 'validation.required' | translate }}</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ 'task.description' | translate }}</mat-label>
+        <textarea #inputDesc cdkAutosizeMaxRows="10" cdkAutosizeMinRows="4" cdkTextareaAutosize
+                  formControlName="description" matInput maxlength="2000"></textarea>
+        <mat-hint align="end">{{inputDesc.value.length || 0}}/2000</mat-hint>
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ 'task.position' | translate }}</mat-label>
+        <input formControlName="position" matInput min="1" required type="number">
+        @if (objForm.controls.position.hasError('required')) {
+          <mat-error>{{ 'validation.required' | translate }}</mat-error>
+        } @else if (objForm.controls.position.invalid) {
+          <mat-error>{{ 'validation.position' | translate }}</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>{{ 'task.column' | translate }}</mat-label>
+        <mat-select formControlName="columnId" required>
+          @for (column of boardColumns(); track column.id) {
+            <mat-option [value]="column.id">{{column.title}}</mat-option>
+          }
+        </mat-select>
+        @if (!isNew()) {
+          <mat-hint>{{ 'task.column_readonly' | translate }}</mat-hint>
+        }
+        @if (objForm.controls.columnId.hasError('required')) {
+          <mat-error>{{ 'validation.required' | translate }}</mat-error>
+        }
+      </mat-form-field>
+      <!-- Zuweisung nur fuer ADMIN: GET /api/users ist im Backend auf die
+           Rolle ADMIN beschraenkt, fuer USER gaebe es hier nichts zu waehlen. -->
+      <mat-form-field *appIsInRole="roles.Admin">
+        <mat-label>{{ 'task.assignee' | translate }}</mat-label>
+        <mat-select formControlName="assigneeId">
+          <mat-option [value]="null">{{ 'task.assignee_none' | translate }}</mat-option>
+          @for (user of users(); track user.id) {
+            <mat-option [value]="user.id">{{user.username}}</mat-option>
+          }
+        </mat-select>
+        @if (!isNew()) {
+          <mat-hint>{{ 'task.assignee_readonly' | translate }}</mat-hint>
+        }
+      </mat-form-field>
+      <button [disabled]="!objForm.valid" color="primary" mat-raised-button style="width: 200px">
+        {{ 'main.button_save' | translate }}
+      </button>
+    </form>
+  </div>
+</div>

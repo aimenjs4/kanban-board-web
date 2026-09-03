@@ -19,8 +19,8 @@ describe('AppLoginComponent', () => {
       providers: [
         { provide: AuthConfig, useValue: authConfig },
         provideTranslateService({
-          fallbackLang: 'en',
-          lang: 'en'
+          fallbackLang: 'de_CH',
+          lang: 'de_CH'
         }),
       ],
       teardown: { destroyAfterEach: true },

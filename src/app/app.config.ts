@@ -8,7 +8,7 @@ import { AuthConfig, OAuthStorage, provideOAuthClient } from 'angular-oauth2-oid
 import { HttpXSRFInterceptor } from './interceptor/http.csrf.interceptor';
 import { AppAuthService } from './service/app.auth.service';
 import { environment } from '../environments/environment';
-import { provideTranslateHttpLoader, TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { MatPaginatorIntl } from '@angular/material/paginator';
 import { MatPaginatorI18nService } from './service/mat.intl.service';
 import { provideRouter } from '@angular/router';
@@ -19,12 +19,12 @@ if (environment.production) {
 }
 
 export const authConfig: AuthConfig = {
-  issuer: 'http://localhost:8080/realms/ILV',
+  issuer: 'http://localhost:8080/realms/kanban-board',
   requireHttps: false,
   redirectUri: environment.frontendBaseUrl,
   postLogoutRedirectUri: environment.frontendBaseUrl,
-  clientId: 'demoapp',
-  scope: 'openid profile roles offline_access',
+  clientId: 'kanban-frontend',
+  scope: 'openid profile email roles',
   responseType: 'code',
   showDebugInformation: true,
   requestAccessToken: true,
@@ -36,10 +36,6 @@ export const authConfig: AuthConfig = {
 
 export function storageFactory(): OAuthStorage {
   return sessionStorage;
-}
-
-export function HttpLoaderFactory() {
-  return new TranslateHttpLoader();
 }
 
 export const appConfig: ApplicationConfig = {
@@ -60,11 +56,10 @@ export const appConfig: ApplicationConfig = {
       provide: OAuthStorage,
       useFactory: storageFactory,
     },
-    Location,
     { provide: LocationStrategy, useClass: PathLocationStrategy },
     provideTranslateService({
-      fallbackLang: 'en',
-      lang: 'en',
+      fallbackLang: 'de_CH',
+      lang: 'de_CH',
       loader: provideTranslateHttpLoader({
         prefix: '/assets/i18n/',
         suffix: '.json'

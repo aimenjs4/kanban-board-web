@@ -24,8 +24,8 @@ describe('ConfirmDialogComponent', () => {
         { provide: MAT_DIALOG_DATA, useValue: [] },
         provideHttpClient(withInterceptorsFromDi()),
         provideTranslateService({
-          fallbackLang: 'en',
-          lang: 'en'
+          fallbackLang: 'de_CH',
+          lang: 'de_CH'
         }),
       ],
       teardown: { destroyAfterEach: true },

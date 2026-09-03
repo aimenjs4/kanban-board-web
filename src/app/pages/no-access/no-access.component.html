@@ -1,0 +1,7 @@
+<mat-icon color="warn" style="font-size: 200px">warning_amber</mat-icon>
+
+@if (oauthService.hasValidAccessToken()) {
+  <div>{{ 'main.noaccess_role' | translate }}</div>
+} @else {
+  <app-login></app-login>
+}

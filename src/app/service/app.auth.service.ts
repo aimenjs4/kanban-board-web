@@ -35,26 +35,41 @@ export class AppAuthService {
   }
 
   async initAuth(): Promise<any> {
-    return new Promise<void>(() => {
+    return new Promise<void>(resolve => {
       this.oauthService.configure(this.authConfig);
       this.oauthService.events
         .subscribe(e => this.handleEvents(e));
-      this.oauthService.loadDiscoveryDocumentAndTryLogin();
-      this.oauthService.setupAutomaticSilentRefresh();
+      this.oauthService.loadDiscoveryDocumentAndTryLogin()
+        .finally(() => {
+          this.oauthService.setupAutomaticSilentRefresh();
+          resolve();
+        });
     });
   }
 
+  /**
+   * Liest die Rollen aus dem Realm-Claim des Access-Tokens.
+   *
+   * Das Backend autorisiert in SecurityConfig ueber `realm_access.roles`
+   * (`ROLE_` + Rollenname in Grossbuchstaben). Frontend und Backend muessen
+   * denselben Claim auswerten, sonst weichen Menuefuehrung und tatsaechliche
+   * Berechtigung voneinander ab.
+   *
+   * Die Methode emittiert bewusst synchron: appCanActivate liest das Ergebnis
+   * unmittelbar nach dem subscribe.
+   */
   public getRoles(): Observable<Array<string>> {
-    if (this._decodedAccessToken !== null) {
+    if (this._decodedAccessToken) {
       return new Observable<Array<string>>(observer => {
-        if (this._decodedAccessToken.resource_access.demoapp.roles) {
-          if (Array.isArray(this._decodedAccessToken.resource_access.demoapp.roles)) {
-            const resultArr = this._decodedAccessToken.resource_access.demoapp.roles.map((r: string) => r.replace('ROLE_', ''));
-            observer.next(resultArr);
-          } else {
-            observer.next([this._decodedAccessToken.resource_access.demoapp.roles.replace('ROLE_', '')]);
-          }
+        const roles = this._decodedAccessToken?.realm_access?.roles;
+        if (Array.isArray(roles)) {
+          observer.next(roles.map((r: string) => r.replace('ROLE_', '').toUpperCase()));
+        } else if (roles) {
+          observer.next([roles.replace('ROLE_', '').toUpperCase()]);
+        } else {
+          observer.next([]);
         }
+        observer.complete();
       });
     }
     return of([]);

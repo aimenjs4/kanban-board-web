@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { AppHeaderComponent } from './app-header.component';
+import { provideTranslateService } from '@ngx-translate/core';
 
 describe('AppHeaderComponent', () => {
     let component: AppHeaderComponent;
@@ -9,6 +10,12 @@ describe('AppHeaderComponent', () => {
     beforeEach(async () => {
         await TestBed.configureTestingModule({
             imports: [AppHeaderComponent],
+            providers: [
+                provideTranslateService({
+                    fallbackLang: 'de_CH',
+                    lang: 'de_CH'
+                }),
+            ],
             teardown: { destroyAfterEach: true }
         }).compileComponents();
     });

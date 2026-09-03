@@ -1,65 +1,56 @@
 import {Routes} from '@angular/router';
-import {VehicleListComponent} from './pages/vehicle-list/vehicle-list.component';
 import {appCanActivate} from './guard/app.auth.guard';
-import {EmployeeListComponent} from './pages/employee-list/employee-list.component';
-import {DepartmentListComponent} from './pages/department-list/department-list.component';
-import {VehicleUsageListComponent} from './pages/vehicle-usage-list/vehicle-usage-list.component';
 import {DashboardComponent} from './pages/dashboard/dashboard.component';
 import {NoAccessComponent} from './pages/no-access/no-access.component';
-import {VehicleDetailComponent} from './pages/vehicle-detail/vehicle-detail.component';
+import {BoardListComponent} from './pages/board-list/board-list.component';
+import {ColumnListComponent} from './pages/column-list/column-list.component';
+import {TaskListComponent} from './pages/task-list/task-list.component';
+import {UserListComponent} from './pages/user-list/user-list.component';
 import {AppRoles} from '../app.roles';
-import {DepartmentDetailComponent} from './pages/department-detail/department-detail.component';
-import {EmployeeDetailComponent} from './pages/employee-detail/employee-detail.component';
-import {VehicleUsageDetailComponent} from './pages/vehicle-usage-detail/vehicle-usage-detail.component';
 
 export const routes: Routes = [
   {path: '', component: DashboardComponent},
   {path: 'dashboard', component: DashboardComponent},
-  {path: 'vehicles', component: VehicleListComponent, canActivate: [appCanActivate], data: {roles: [AppRoles.Read]}},
+
+  {path: 'boards', component: BoardListComponent, canActivate: [appCanActivate], data: {roles: [AppRoles.Read, AppRoles.Admin]}},
   {
-    path: 'vehicle', canActivate: [appCanActivate], component: VehicleDetailComponent, pathMatch: 'full',
-    data: {roles: [AppRoles.Admin]}
+    path: 'board', canActivate: [appCanActivate], pathMatch: 'full', data: {roles: [AppRoles.Admin]},
+    loadComponent: () => import('./pages/board-detail/board-detail.component').then(c => c.BoardDetailComponent)
   },
   {
-    path: 'vehicle/:id', canActivate: [appCanActivate], component: VehicleDetailComponent, pathMatch: 'full',
-    data: {roles: [AppRoles.Admin]}
+    path: 'board/:id', canActivate: [appCanActivate], pathMatch: 'full', data: {roles: [AppRoles.Admin]},
+    loadComponent: () => import('./pages/board-detail/board-detail.component').then(c => c.BoardDetailComponent)
   },
-  {path: 'employees', component: EmployeeListComponent, canActivate: [appCanActivate], data: {roles: [AppRoles.Read]}},
+
+  {path: 'columns', component: ColumnListComponent, canActivate: [appCanActivate], data: {roles: [AppRoles.Read, AppRoles.Admin]}},
   {
-    path: 'employee', canActivate: [appCanActivate], component: EmployeeDetailComponent, pathMatch: 'full',
-    data: {roles: [AppRoles.Admin]}
-  },
-  {
-    path: 'employee/:id', canActivate: [appCanActivate], component: EmployeeDetailComponent, pathMatch: 'full',
-    data: {roles: [AppRoles.Admin]}
+    path: 'column', canActivate: [appCanActivate], pathMatch: 'full', data: {roles: [AppRoles.Admin]},
+    loadComponent: () => import('./pages/column-detail/column-detail.component').then(c => c.ColumnDetailComponent)
   },
   {
-    path: 'departments',
-    component: DepartmentListComponent,
-    canActivate: [appCanActivate],
-    data: {roles: [AppRoles.Read]}
+    path: 'column/:id', canActivate: [appCanActivate], pathMatch: 'full', data: {roles: [AppRoles.Admin]},
+    loadComponent: () => import('./pages/column-detail/column-detail.component').then(c => c.ColumnDetailComponent)
+  },
+
+  {path: 'tasks', component: TaskListComponent, canActivate: [appCanActivate], data: {roles: [AppRoles.Read, AppRoles.Admin]}},
+  {
+    path: 'task', canActivate: [appCanActivate], pathMatch: 'full', data: {roles: [AppRoles.Read, AppRoles.Admin]},
+    loadComponent: () => import('./pages/task-detail/task-detail.component').then(c => c.TaskDetailComponent)
   },
   {
-    path: 'department', canActivate: [appCanActivate], component: DepartmentDetailComponent, pathMatch: 'full',
-    data: {roles: [AppRoles.Admin]}
+    path: 'task/:id', canActivate: [appCanActivate], pathMatch: 'full', data: {roles: [AppRoles.Read, AppRoles.Admin]},
+    loadComponent: () => import('./pages/task-detail/task-detail.component').then(c => c.TaskDetailComponent)
+  },
+
+  {path: 'users', component: UserListComponent, canActivate: [appCanActivate], data: {roles: [AppRoles.Admin]}},
+  {
+    path: 'user', canActivate: [appCanActivate], pathMatch: 'full', data: {roles: [AppRoles.Admin]},
+    loadComponent: () => import('./pages/user-detail/user-detail.component').then(c => c.UserDetailComponent)
   },
   {
-    path: 'department/:id', canActivate: [appCanActivate], component: DepartmentDetailComponent, pathMatch: 'full',
-    data: {roles: [AppRoles.Admin]}
+    path: 'user/:id', canActivate: [appCanActivate], pathMatch: 'full', data: {roles: [AppRoles.Admin]},
+    loadComponent: () => import('./pages/user-detail/user-detail.component').then(c => c.UserDetailComponent)
   },
-  {
-    path: 'vehicle-usages',
-    component: VehicleUsageListComponent,
-    canActivate: [appCanActivate],
-    data: {roles: [AppRoles.Read]}
-  },
-  {
-    path: 'vehicle-usage', canActivate: [appCanActivate], component: VehicleUsageDetailComponent, pathMatch: 'full',
-    data: {roles: [AppRoles.Update]}
-  },
-  {
-    path: 'vehicle-usage/:id', canActivate: [appCanActivate], component: VehicleUsageDetailComponent, pathMatch: 'full',
-    data: {roles: [AppRoles.Update]}
-  },
+
   {path: 'noaccess', component: NoAccessComponent},
 ];

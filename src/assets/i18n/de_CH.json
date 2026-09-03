@@ -1,15 +1,19 @@
 {
   "main": {
-    "lang": "Sprache",
+    "apptitle": "Kanban Board",
     "button_save": "Speichern",
     "button_back": "Zurück",
     "button_yes": "Ja",
     "button_no": "Nein",
-    "login": "Bitte melden Sie sich an um die Applikation zu verwenden!"
+    "login": "Bitte melden Sie sich an um die Applikation zu verwenden!",
+    "noaccess_role": "Ihre Benutzerrolle erlaubt den Zugriff auf diese Seite nicht."
   },
   "dialogs": {
+    "title_delete": "Sind Sie sicher?",
     "message_delete": "Soll dieser Eintrag wirklich gelöscht werden?",
-    "title_delete": "Sind Sie sicher?"
+    "message_delete_board": "Soll dieses Board wirklich gelöscht werden? Alle Spalten und Aufgaben des Boards werden mitgelöscht.",
+    "message_delete_column": "Soll diese Spalte wirklich gelöscht werden? Alle Aufgaben der Spalte werden mitgelöscht.",
+    "message_delete_user": "Soll dieser Benutzer wirklich gelöscht werden? Alle Boards des Benutzers werden mitgelöscht."
   },
   "messages": {
     "save_ok": "Objekt gespeichert!",
@@ -20,58 +24,68 @@
     "save_new_error": "Neues Objekt konnte nicht gespeichert werden. Server Fehler!",
     "close": "Schliessen"
   },
-  "vehicle": {
-    "title": "Fahrzeuge",
-    "button_new": "Neues Fahrzeug hinzufügen",
-    "type": "Art",
-    "licence": "Zulassung",
+  "validation": {
+    "required": "Pflichtfeld",
+    "email": "Bitte eine gültige E-Mail-Adresse eingeben",
+    "position": "Bitte eine ganze Zahl ab 1 eingeben"
+  },
+  "board": {
+    "title": "Titel",
     "description": "Beschreibung",
-    "typeCar": "Motorfahrzeug",
-    "typeBicycle": "Fahrrad"
+    "owner": "Besitzer",
+    "owner_readonly": "Der Besitzer kann nachträglich nicht geändert werden",
+    "button_new": "Neues Board erfassen"
   },
-  "department": {
-    "name": "Name",
-    "button_new": "Neue Abteilung erfassen"
+  "column": {
+    "title": "Titel",
+    "position": "Position",
+    "button_new": "Neue Spalte erfassen",
+    "filter_board": "Board",
+    "filter_all": "Alle Boards"
   },
-  "employee": {
-    "name": "Nachname",
-    "firstname": "Vorname",
-    "badge": "Mitarbeiternummer",
-    "department": "Abteilung",
-    "button_new": "Neuer Mitarbeiter erfassen"
+  "task": {
+    "title": "Titel",
+    "description": "Beschreibung",
+    "position": "Position",
+    "column": "Spalte",
+    "column_readonly": "Die Spalte kann nachträglich nicht geändert werden",
+    "assignee": "Zugewiesen an",
+    "assignee_none": "Niemand",
+    "assignee_readonly": "Die Zuweisung kann nachträglich nicht geändert werden",
+    "createdAt": "Erstellt am",
+    "button_new": "Neue Aufgabe erfassen",
+    "filter_column": "Spalte",
+    "filter_all": "Alle Spalten"
   },
-  "vehicleUsage": {
-    "fromDate": "Datum von",
-    "toDate": "Datum bis",
-    "fromLocation": "Von",
-    "toLocation": "Nach",
-    "text": "Text",
-    "km": "KM",
-    "vehicle": "Fahrzeug",
-    "employee": "Mitarbeiter",
-    "button_new": "Neue Fahrzeugbenutzung erfassen"
+  "user": {
+    "username": "Benutzername",
+    "email": "E-Mail",
+    "button_new": "Neuen Benutzer erfassen"
   },
   "nav": {
     "dashboard": "Dashboard",
-    "departments": "Abteilungen",
-    "employees": "Mitarbeiter",
-    "employee_edit": "Mitarbeiter editieren",
-    "employee_new": "Neuer Mitarbeiter erfassen",
-    "vehicles": "Fahrzeuge",
-    "vehicle_edit": "Fahrzeug editieren",
-    "vehicle_new": "Neues Fahrzeug erfassen",
-    "vehicleUsage_edit": "Fahrzeugbenutzung editieren",
-    "vehicleUsage_new": "Neue Fahrzeugbenutzung erfassen",
-    "usage": "Fahrzeugbenutzung",
+    "boards": "Boards",
+    "board_edit": "Board bearbeiten",
+    "board_new": "Neues Board erfassen",
+    "columns": "Spalten",
+    "column_edit": "Spalte bearbeiten",
+    "column_new": "Neue Spalte erfassen",
+    "tasks": "Aufgaben",
+    "task_edit": "Aufgabe bearbeiten",
+    "task_new": "Neue Aufgabe erfassen",
+    "users": "Benutzer",
+    "user_edit": "Benutzer bearbeiten",
+    "user_new": "Neuen Benutzer erfassen",
     "noaccess": "Kein Zugriff",
     "login": "Anmelden",
     "logout": "Abmelden"
   },
   "dashboard": {
-    "welcome": "Willkommen {{username}} ({{useralias}})!"
+    "welcome": "Willkommen {{username}} ({{useralias}})!",
+    "intro": "Verwalten Sie Ihre Boards, Spalten und Aufgaben. Über die Board-Ansicht sehen Sie alle Spalten eines Boards mit ihren Aufgaben nebeneinander."
   },
   "mat": {
-    "Items per page:": "Anzahl Einträge pro Seite:",
+    "Items per page:": "Einträge pro Seite:",
     "Next page": "Nächste Seite",
     "Previous page": "Vorherige Seite",
     "First page": "Erste Seite",

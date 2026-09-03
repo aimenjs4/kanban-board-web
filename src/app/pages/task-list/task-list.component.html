@@ -1,0 +1,59 @@
+<div>
+  <div>
+    <mat-toolbar color="primary">
+      <span>
+        <button (click)="add()" [disabled]="selectedColumnId() === null" color="primary" mat-button style="color: white">
+          <mat-icon>add</mat-icon>
+          {{'task.button_new' | translate}}
+        </button>
+      </span>
+    </mat-toolbar>
+  </div>
+
+  <mat-form-field class="column-filter">
+    <mat-label>{{ 'task.filter_column' | translate }}</mat-label>
+    <mat-select #columnSelect (valueChange)="filterByColumn(columnSelect.value)" [value]="selectedColumnId()">
+      <mat-option [value]="null">{{ 'task.filter_all' | translate }}</mat-option>
+      @for (column of boardColumns(); track column.id) {
+        <mat-option [value]="column.id">{{column.title}}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <table [dataSource]="taskDataSource" class="mat-elevation-z8 tasks-table" mat-table>
+    <ng-container matColumnDef="position">
+      <th *matHeaderCellDef mat-header-cell>{{'task.position' | translate}}</th>
+      <td *matCellDef="let element" mat-cell> {{element.position}} </td>
+    </ng-container>
+    <ng-container matColumnDef="title">
+      <th *matHeaderCellDef mat-header-cell>{{'task.title' | translate}}</th>
+      <td *matCellDef="let element" mat-cell> {{element.title}} </td>
+    </ng-container>
+    <ng-container matColumnDef="description">
+      <th *matHeaderCellDef mat-header-cell>{{'task.description' | translate}}</th>
+      <td *matCellDef="let element" mat-cell> {{element.description}} </td>
+    </ng-container>
+    <ng-container matColumnDef="assignee">
+      <th *matHeaderCellDef mat-header-cell>{{'task.assignee' | translate}}</th>
+      <td *matCellDef="let element" mat-cell> {{element.assignee?.username}} </td>
+    </ng-container>
+    <ng-container matColumnDef="createdAt">
+      <th *matHeaderCellDef mat-header-cell>{{'task.createdAt' | translate}}</th>
+      <td *matCellDef="let element" mat-cell> {{element.createdAt | date:'dd.MM.yyyy HH:mm'}} </td>
+    </ng-container>
+    <ng-container matColumnDef="actions">
+      <th *matHeaderCellDef mat-header-cell></th>
+      <td *matCellDef="let element" mat-cell style="text-align: end">
+        <button (click)="edit(element)" color="primary" mat-button>
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button (click)="delete(element)" *appIsInRole="roles.Admin" color="warn" mat-button>
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+    <tr *matHeaderRowDef="columns" mat-header-row></tr>
+    <tr *matRowDef="let row; columns: columns;" mat-row></tr>
+  </table>
+  <mat-paginator [pageSizeOptions]="[5, 10]" [pageSize]="10" showFirstLastButtons></mat-paginator>
+</div>

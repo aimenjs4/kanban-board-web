@@ -5,28 +5,29 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import {MatMomentDateModule} from '@angular/material-moment-adapter';
 import {provideTranslateService} from '@ngx-translate/core';
 import { authConfig } from './app.config';
-import { AppRoutingModule } from './app-routing.module';
+import { routes } from './app.routes';
+import { provideRouter } from '@angular/router';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [
+      imports: [
         OAuthModule.forRoot({ resourceServer: { sendAccessToken: true } }),
-        AppRoutingModule,
         MatMomentDateModule,
         AppComponent],
-    providers: [
+      providers: [
         { provide: AuthConfig, useValue: authConfig },
+        provideRouter(routes),
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting(),
         provideTranslateService({
-      fallbackLang: 'en',
-      lang: 'en'
-    }),
-    ],
-    teardown: {destroyAfterEach: true}
-}).compileComponents();
+          fallbackLang: 'de_CH',
+          lang: 'de_CH'
+        }),
+      ],
+      teardown: {destroyAfterEach: true}
+    }).compileComponents();
   });
 
   it('should create the app', () => {
